@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adultez Temprana - Grupo 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*:before,*:after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;font-family:'Nunito',sans-serif}
+
+/* ══ PANORAMA ══ */
+.panorama{
+  position:fixed;top:0;left:0;
+  width:2000vw;height:100vh;
+  transform:translateX(0);
+  transition:transform 1.4s cubic-bezier(.77,0,.18,1);
+  z-index:0;
+}
+.sky{position:absolute;inset:0;background:linear-gradient(to bottom,#1A6BB5 0%,#4A9FD9 35%,#87CEEB 65%,#C5EEA8 85%,#6BBF5A 100%)}
+.pasto{position:absolute;bottom:0;left:0;right:0;height:130px;background:linear-gradient(to top,#4A9A38,#7DD668);z-index:2}
+
+/* vías */
+.vias{position:fixed;bottom:130px;left:0;right:0;height:28px;
+  background:repeating-linear-gradient(90deg,#7A5A10 0,#7A5A10 28px,transparent 28px,transparent 48px);
+  border-top:5px solid #5A3E08;border-bottom:5px solid #5A3E08;z-index:6}
+
+/* ══ SLIDES ══ */
+.slides-wrap{position:fixed;inset:0;z-index:30;pointer-events:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s ease;padding:20px 40px 170px}
+.slide.active{opacity:1;pointer-events:all}
+.slide.active .a1{animation:fadeUp .7s cubic-bezier(.22,1,.36,1) both}
+.slide.active .a2{animation:fadeUp .7s .12s cubic-bezier(.22,1,.36,1) both}
+.slide.active .a3{animation:fadeUp .7s .24s cubic-bezier(.22,1,.36,1) both}
+.slide.active .a4{animation:fadeUp .7s .36s cubic-bezier(.22,1,.36,1) both}
+.slide.active .a5{animation:fadeUp .7s .48s cubic-bezier(.22,1,.36,1) both}
+.slide.active .pop{animation:popIn .8s .05s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+
+/* ══ NAV ══ */
+.nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;z-index:200}
+.nav button{width:40px;height:40px;border-radius:50%;border:none;font-size:16px;cursor:pointer;background:rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(6px);transition:all .2s;font-family:'Fredoka One',cursive}
+.nav button:hover{background:rgba(255,255,255,.5);transform:scale(1.1)}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:all .3s}
+.dot.active{background:#fff;transform:scale(1.4)}
+
+/* ══ CAJA CONTENIDO ══ */
+.caja{
+  background:rgba(35,75,135,.55);
+  backdrop-filter:blur(16px);
+  border:1.5px solid rgba(255,255,255,.3);
+  border-radius:24px;
+  padding:28px 36px;
+  max-width:860px;width:100%;
+  box-shadow:0 8px 40px rgba(0,0,0,.25);
+}
+.caja-light{
+  background:rgba(10,25,60,.60);
+  backdrop-filter:blur(16px);
+  border:1.5px solid rgba(255,255,255,.3);
+  border-radius:24px;
+  padding:28px 36px;
+  max-width:900px;width:100%;
+  box-shadow:0 8px 40px rgba(0,0,0,.2);
+}
+
+/* ══ PORTADA ══ */
+#s0{padding-bottom:180px}
+.ptag{display:inline-block;background:#fff;color:#1A4A8A;font-size:.88rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:7px 26px;border-radius:50px;margin-bottom:16px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.ptitulo{font-family:'Fredoka One',cursive;font-size:clamp(3.8rem,9vw,8rem);color:#fff;line-height:.95;text-shadow:4px 6px 0 rgba(0,50,120,.3),0 0 80px rgba(255,255,255,.1);text-align:center}
+.ptitulo span{color:#FFE566;text-shadow:4px 6px 0 rgba(120,80,0,.3)}
+.psubtitle{font-family:'Fredoka One',cursive;font-size:clamp(1.2rem,2.8vw,2rem);color:rgba(255,255,255,.85);text-align:center;margin-top:8px}
+.ornam{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:12px}
+.ornam hr{border:none;border-top:2.5px solid rgba(255,255,255,.4);width:70px}
+.ornam i{color:#FFE566;font-style:normal;font-size:1.2rem}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* ══ SLIDE TÍTULO ══ */
+.stag{display:inline-block;font-size:.8rem;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;padding:5px 18px;border-radius:50px;border:2px solid rgba(255,255,255,.4);color:#fff;background:rgba(0,0,0,.2);margin-bottom:10px}
+.stitle{font-family:'Fredoka One',cursive;font-size:clamp(2.2rem,5.5vw,4.5rem);color:#fff;line-height:1.05;text-shadow:3px 4px 0 rgba(0,0,0,.2);margin-bottom:6px}
+.stitle em{color:#FFE566;font-style:normal}
+.ssub{font-size:clamp(.9rem,1.8vw,1.15rem);color:rgba(255,255,255,.98);line-height:1.65;font-weight:700}
+.ssub strong{color:#FFE566}
+
+/* ══ GRID DE TEMAS ══ */
+.grid{display:grid;gap:10px;width:100%;max-width:920px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:1fr 1fr 1fr}
+.grid-4{grid-template-columns:1fr 1fr 1fr 1fr}
+.tema-card{
+  background:rgba(255,255,255,.12);
+  border:1.5px solid rgba(255,255,255,.25);
+  border-radius:16px;
+  padding:14px 16px;
+  display:flex;flex-direction:column;gap:4px;
+  transition:background .2s;
+}
+.tema-card:hover{background:rgba(255,255,255,.22)}
+.tema-num{font-family:'Fredoka One',cursive;font-size:.75rem;color:rgba(255,255,255,.5);letter-spacing:1px}
+.tema-txt{font-family:'Fredoka One',cursive;font-size:clamp(.8rem,1.5vw,1rem);color:#fff;line-height:1.3}
+.tema-icon{font-size:1.4rem;margin-bottom:4px}
+
+/* ══ LAYOUT 2 COLS ══ */
+.two-col{display:flex;gap:32px;align-items:flex-start;max-width:920px;width:100%}
+.col-icon{font-size:clamp(4rem,10vw,7rem);flex-shrink:0;filter:drop-shadow(0 6px 20px rgba(0,0,0,.3))}
+.col-text{flex:1}
+
+/* lista de puntos */
+.puntos{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.punto{display:flex;gap:10px;align-items:flex-start}
+.punto-bullet{width:28px;height:28px;border-radius:50%;background:rgba(255,230,100,.25);border:2px solid rgba(255,230,100,.5);display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:.7rem;color:#FFE566;flex-shrink:0;margin-top:2px}
+.punto-txt{font-size:clamp(.85rem,1.7vw,1.05rem);color:#fff;font-weight:700;line-height:1.45}
+
+/* ══ SLIDE ESPECIAL — ÍNDICE ══ */
+.indice-titulo{font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,4vw,3rem);color:#fff;text-shadow:2px 3px 0 rgba(0,0,0,.2);margin-bottom:18px;text-align:center}
+
+/* ══ CIERRE ══ */
+.cierre-txt{font-family:'Fredoka One',cursive;font-size:clamp(2rem,5vw,4.5rem);color:#fff;line-height:1.15;text-align:center;text-shadow:3px 4px 0 rgba(0,0,0,.15)}
+.cierre-txt em{color:#FFE566;font-style:normal}
+.integrantes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.integrante-chip{background:rgba(10,25,60,.60);border:2px solid rgba(255,255,255,.3);color:#fff;font-weight:800;font-size:.9rem;padding:7px 20px;border-radius:50px}
+
+/* ══ TREN ══ */
+.tren-wrap{position:fixed;bottom:158px;left:0;right:0;height:13rem;z-index:20;overflow:visible;pointer-events:none}
+.tren{position:absolute;bottom:0;left:calc(100vw + 60px);display:flex;align-items:flex-end;will-change:left}
+.engine-front{background:linear-gradient(0deg,#111,#444,#111);border:.1rem solid rgba(255,255,255,.15);border-radius:.5rem 0 0 .5rem;border-right:none;animation:body-upDown .3s infinite;height:4.6rem;width:8rem;flex-shrink:0;position:relative}
+.engine-front::before{content:'';position:absolute;background:linear-gradient(0deg,#111,#333,#111);border:.1rem solid rgba(255,255,255,.15);border-radius:50% 0 0 50%;border-right:none;height:70%;left:-.9rem;top:50%;transform:translate(0,-50%);width:.8rem}
+.engine-front::after{content:'';position:absolute;background:linear-gradient(0deg,#111,#333,#111);border:.1rem solid rgba(255,255,255,.15);border-radius:50% 0 0 50%;border-right:none;height:40%;left:-1.4rem;top:50%;transform:translate(0,-50%);width:.5rem}
+.chimney{background:#6B0000;height:2.2rem;left:2.5rem;position:absolute;top:-2.3rem;width:1.7rem}
+.chimney::before{animation:up-down .3s infinite;border-bottom:none;border-left:.5rem solid transparent;border-right:.5rem solid transparent;border-top:.8rem solid orange;content:'';left:50%;position:absolute;top:-.9rem;transform:translate(-50%,0);width:160%}
+.smoke{animation:move-smoke .4s linear infinite;background:rgba(200,200,200,.85);border-radius:50%;height:1.4rem;left:.2rem;position:absolute;top:-1.5rem;width:.8rem;z-index:10}
+.smoke-2{animation-delay:.1s;left:.4rem}.smoke-3{animation-delay:.2s;left:.6rem}.smoke-4{left:.8rem}
+.engine-body{animation:body-upDown .3s .1s infinite;background:linear-gradient(0deg,#6B0000,#CC0000,#990000);border-radius:0 0 .4rem 0;height:7rem;width:5rem;flex-shrink:0;position:relative}
+.engine-body::before{animation:up-down .3s .2s infinite;background:linear-gradient(0deg,#500,#700,#500);border-radius:50% 50% 0 0;content:'';height:1.2rem;left:50%;position:absolute;top:-1.2rem;transform:translate(-50%,0);width:130%}
+.engine-body::after{background:#9deaff;border-radius:.2rem;content:'';height:40%;left:50%;position:absolute;top:1rem;transform:translateX(-50%);width:45%}
+.compartment{animation:body-upDown .3s infinite;border-radius:0 0 .3rem .3rem;height:8rem;width:12rem;flex-shrink:0;position:relative}
+.compartment::before{content:'';background:#111;border:.4rem solid transparent;bottom:.4rem;box-shadow:0 0 0 1px rgba(255,255,255,.1);height:.8rem;position:absolute;width:.9rem;border-left:.4rem solid rgba(255,255,255,.3);left:-.9rem}
+.compartment::after{content:'';background:#111;border:.4rem solid transparent;bottom:.4rem;box-shadow:0 0 0 1px rgba(255,255,255,.1);height:.8rem;position:absolute;width:.9rem;border-right:.4rem solid rgba(255,255,255,.3);left:-2rem}
+.cv1{background:linear-gradient(180deg,#1B6CA8,#0D4070)}
+.cv2{background:linear-gradient(180deg,#2D8653,#175C30)}
+.cv3{background:linear-gradient(180deg,#7B2D8B,#4A1058)}
+.cv4{background:linear-gradient(180deg,#A0220A,#601008)}
+.cv5{background:linear-gradient(180deg,#1FA8A8,#0D5F5F)}
+.cw{background:rgba(157,234,255,.18);height:52%;position:absolute;top:.8rem;width:100%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:1.1rem;color:#fff;text-align:center;line-height:1.4;text-shadow:1px 1px 3px rgba(0,0,0,.7);border-top:2px solid rgba(255,255,255,.15);border-bottom:2px solid rgba(0,0,0,.2)}
+.cw::before{animation:up-down .3s .1s infinite;background:rgba(0,0,0,.2);border-radius:50% 50% 0 0;content:'';height:.6rem;left:50%;position:absolute;top:-1.4rem;transform:translate(-50%,0);width:110%}
+.wheel-holder{position:absolute;bottom:0;left:0;width:100%;height:2.8rem}
+.wheel{animation:rotate 2s linear infinite;background:orange;border:.3rem solid rgba(0,0,0,.6);border-radius:50%;height:2.8rem;position:absolute;width:2.8rem}
+.wheel::before{background:rgba(0,0,0,.3);content:'';height:86%;left:50%;position:absolute;top:50%;transform:translate(-50%,-50%);width:.2rem}
+.wheel::after{background:radial-gradient(circle at center,darkorange 30%,#cc7700 30%);border-radius:50%;content:'';height:40%;left:50%;position:absolute;top:50%;transform:translate(-50%,-50%);width:40%}
+.wh2{left:4.5rem;z-index:1}.wh3{border-width:.5rem;height:3.8rem;left:8.7rem;top:-1.1rem;width:3.8rem}
+.wh4{left:15.7rem}.wh5{left:19.5rem}.wh6{left:25.7rem}.wh7{left:29.5rem}
+.wh8{left:35.7rem}.wh9{left:39.5rem}.wh10{left:45.7rem}.wh11{left:49.5rem}
+.wh12{left:55.7rem}.wh13{left:59.5rem}
+.wheel-joint{animation:wheel-joint 2s linear infinite;background:#fff;border-radius:.6rem;height:.4rem;position:absolute;right:.4rem;top:calc(50% - .2rem);transform-origin:100% 50%;width:3.6rem;z-index:1}
+.wheel-joint::before,.wheel-joint::after{background:#333;border:.1rem solid #fff;border-radius:50%;content:'';height:.8rem;position:absolute;top:50%;transform:translate(0,-50%);width:.8rem}
+.wheel-joint::before{left:-.4rem}.wheel-joint::after{right:-.4rem}
+.wj2{left:1.8rem;right:auto;transform:rotate(-15deg);transform-origin:0 50%;width:4.4rem}
+.wj2::before{height:1.1rem;width:1.1rem}
+.tren.paused *{animation-play-state:paused!important}
+
+@keyframes up-down{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-.3rem)}}
+@keyframes rotate{100%{transform:rotate(-360deg)}}
+@keyframes body-upDown{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes move-smoke{0%{filter:blur(0);opacity:1}50%{filter:blur(.2rem);opacity:.6;transform:translate(0,-3rem) scale(2)}100%{filter:blur(.3rem);opacity:0;transform:translate(2.5rem,-6rem) scale(3)}}
+@keyframes wheel-joint{100%{transform:rotate(360deg)}}
+
+.grupo-label{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-family:'Fredoka One',cursive;font-size:.82rem;color:#fff;opacity:.75;white-space:nowrap;z-index:100;text-shadow:1px 1px 3px rgba(0,0,0,.5)}
+.counter{position:fixed;top:16px;right:24px;font-family:'Fredoka One',cursive;font-size:.85rem;color:rgba(255,255,255,.6);z-index:100}
+</style>
+</head>
+<body>
+
+<!-- PANORAMA -->
+<div class="panorama" id="panorama">
+  <div class="sky"></div>
+  <canvas id="bgCanvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+  <div class="pasto"></div>
+</div>
+
+<div class="vias"></div>
+<div class="counter" id="counter">1 / 18</div>
+
+<!-- HINT -->
+
+
+<!-- TREN -->
+<div class="tren-wrap" id="trenWrap">
+  <div class="tren" id="tren">
+    <div class="engine-front" style="position:relative">
+      <div class="chimney">
+        <div class="smoke"></div><div class="smoke smoke-2"></div>
+        <div class="smoke smoke-3"></div><div class="smoke smoke-4"></div>
+      </div>
+    </div>
+    <div class="engine-body"></div>
+    <div class="compartment cv1"><div class="cw">Teresa<br>Carrasco</div></div>
+    <div class="compartment cv2"><div class="cw">Neri<br>Haro</div></div>
+    <div class="compartment cv3"><div class="cw">Tania<br>Garcia</div></div>
+    <div class="compartment cv4"><div class="cw">Noemí<br>Quispe</div></div>
+    <div class="compartment cv5"><div class="cw">Freddy<br>Nogueira</div></div>
+    <div class="wheel-holder" style="width:66rem">
+      <div class="wheel" style="left:1rem"></div>
+      <div class="wheel wh2"><div class="wheel-joint"></div><div class="wheel-joint wj2"></div></div>
+      <div class="wheel wh3"></div>
+      <div class="wheel wh4"></div><div class="wheel wh5"></div>
+      <div class="wheel wh6"></div><div class="wheel wh7"></div>
+      <div class="wheel wh8"></div><div class="wheel wh9"></div>
+      <div class="wheel wh10"></div><div class="wheel wh11"></div>
+      <div class="wheel wh12"></div><div class="wheel wh13"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     SLIDES
+════════════════════════════════ -->
+<div class="slides-wrap">
+
+<!-- S0: PORTADA -->
+<div class="slide active" id="s0">
+  <div style="text-align:center">
+    <div class="ptag a1">📚 Desarrollo Humano · Grupo 1</div><br>
+    <div class="ptitulo a2">Adultez<br><span>Temprana</span></div>
+    <div class="psubtitle a3">El inicio de la vida adulta</div>
+    <div class="ornam a4"><hr><i>✦</i><hr></div>
+  </div>
+</div>
+
+<!-- S1: ¿QUÉ ES LA ADULTEZ TEMPRANA? -->
+<div class="slide" id="s1">
+  <div class="caja">
+    <div class="stag a1">Introducción</div>
+    <div class="stitle a2">¿Qué es la <em>Adultez Temprana?</em></div>
+    <div class="puntos a3">
+      <div class="punto"><div class="punto-bullet">📌</div><div class="punto-txt">Etapa del desarrollo humano que abarca aproximadamente de los <strong>20 a los 40 años</strong>.</div></div>
+      <div class="punto"><div class="punto-bullet">🔄</div><div class="punto-txt">Período de <strong>grandes transiciones</strong>: independencia, identidad, relaciones y proyectos de vida.</div></div>
+      <div class="punto"><div class="punto-bullet">🌱</div><div class="punto-txt">El individuo consolida su personalidad y enfrenta las principales responsabilidades de la vida adulta.</div></div>
+      <div class="punto"><div class="punto-bullet">📖</div><div class="punto-txt">Papalia (2019) la describe como una etapa de <strong>plenitud física y cognitiva</strong>, con retos emocionales y sociales únicos.</div></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S2: RANGO DE EDAD Y CARACTERÍSTICAS -->
+<div class="slide" id="s2">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">🎯</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 1 y 2</div>
+      <div class="stitle a2">Rango de edad y <em>características</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">📅</div><div class="punto-txt"><strong>20 – 40 años</strong> aproximadamente (varía según el autor)</div></div>
+        <div class="punto"><div class="punto-bullet">💪</div><div class="punto-txt">Punto máximo de <strong>fuerza física, velocidad y resistencia</strong></div></div>
+        <div class="punto"><div class="punto-bullet">🧬</div><div class="punto-txt">Sistema reproductivo en su etapa de <strong>mayor fertilidad</strong></div></div>
+        <div class="punto"><div class="punto-bullet">🏃</div><div class="punto-txt">Alta energía y capacidad de recuperación. El cuerpo está en su <strong>mejor momento funcional</strong></div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S3: DESARROLLO FÍSICO -->
+<div class="slide" id="s3">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">💪</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 3</div>
+      <div class="stitle a2">Desarrollo físico y <em>cambios biológicos</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">⚡</div><div class="punto-txt">Pico máximo de <strong>fuerza muscular</strong> entre los 25 y 30 años</div></div>
+        <div class="punto"><div class="punto-bullet">❤️</div><div class="punto-txt">Órganos vitales (corazón, pulmones) en su <strong>máxima eficiencia</strong></div></div>
+        <div class="punto"><div class="punto-bullet">⚠️</div><div class="punto-txt">Inicio gradual del declive físico después de los 30, casi imperceptible</div></div>
+        <div class="punto"><div class="punto-bullet">🏥</div><div class="punto-txt">Los <strong>hábitos de salud</strong> determinan el envejecimiento futuro (dieta, ejercicio, sueño)</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S4: DESARROLLO COGNITIVO -->
+<div class="slide" id="s4">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">🧠</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 4</div>
+      <div class="stitle a2">Desarrollo <em>cognitivo</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">🔬</div><div class="punto-txt">Pensamiento <strong>postformal</strong>: acepta la ambigüedad y la contradicción (Labouvie-Vief)</div></div>
+        <div class="punto"><div class="punto-bullet">💡</div><div class="punto-txt">Mayor capacidad de <strong>razonamiento práctico</strong> y toma de decisiones complejas</div></div>
+        <div class="punto"><div class="punto-bullet">📚</div><div class="punto-txt">La educación superior potencia el <strong>pensamiento crítico y abstracto</strong></div></div>
+        <div class="punto"><div class="punto-bullet">⚡</div><div class="punto-txt">Velocidad de procesamiento en su punto más alto; memoria de trabajo óptima</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S5: DESARROLLO EMOCIONAL -->
+<div class="slide" id="s5">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">❤️</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 5</div>
+      <div class="stitle a2">Desarrollo <em>emocional</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">🌊</div><div class="punto-txt">Mayor <strong>regulación emocional</strong> en comparación con la adolescencia</div></div>
+        <div class="punto"><div class="punto-bullet">🤝</div><div class="punto-txt">Erikson: crisis de <strong>Intimidad vs. Aislamiento</strong> — necesidad de vínculos profundos</div></div>
+        <div class="punto"><div class="punto-bullet">😰</div><div class="punto-txt">Alta exposición al <strong>estrés</strong>: trabajo, relaciones, finanzas e identidad</div></div>
+        <div class="punto"><div class="punto-bullet">🌱</div><div class="punto-txt">El bienestar emocional depende de redes de apoyo sólidas y autoconocimiento</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S6: PERSONALIDAD -->
+<div class="slide" id="s6">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">🪞</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 6</div>
+      <div class="stitle a2">Desarrollo de la <em>personalidad</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">🧩</div><div class="punto-txt">Los <strong>Cinco Grandes</strong> rasgos (Big Five) se estabilizan en esta etapa</div></div>
+        <div class="punto"><div class="punto-bullet">📈</div><div class="punto-txt">Aumento de la <strong>responsabilidad y apertura</strong> a la experiencia</div></div>
+        <div class="punto"><div class="punto-bullet">🎯</div><div class="punto-txt">La personalidad es más <strong>flexible</strong> de lo que se creía — puede cambiar con las experiencias</div></div>
+        <div class="punto"><div class="punto-bullet">🔑</div><div class="punto-txt">Consolidación del <strong>autoconcepto</strong> y los valores personales</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S7: RELACIONES DE PAREJA -->
+<div class="slide" id="s7">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">💑</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 7</div>
+      <div class="stitle a2">Relaciones de pareja <em>e intimidad</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">💕</div><div class="punto-txt">Sternberg: el amor tiene 3 componentes — <strong>pasión, intimidad y compromiso</strong></div></div>
+        <div class="punto"><div class="punto-bullet">🏠</div><div class="punto-txt">Formación del hogar: convivencia, matrimonio y <strong>proyecto de vida compartido</strong></div></div>
+        <div class="punto"><div class="punto-bullet">🔄</div><div class="punto-txt">Las relaciones evolucionan de la atracción inicial a vínculos más <strong>profundos y estables</strong></div></div>
+        <div class="punto"><div class="punto-bullet">⚖️</div><div class="punto-txt">El <strong>apego</strong> formado en la infancia influye en los patrones relacionales adultos</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S8: AMISTAD Y REDES -->
+<div class="slide" id="s8">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">👥</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 8</div>
+      <div class="stitle a2">Amistad y <em>redes de apoyo</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">🤝</div><div class="punto-txt">Las amistades adultas son más <strong>selectivas pero más profundas</strong> que en la adolescencia</div></div>
+        <div class="punto"><div class="punto-bullet">🛡️</div><div class="punto-txt">Las redes de apoyo son un <strong>factor protector</strong> para la salud mental</div></div>
+        <div class="punto"><div class="punto-bullet">📱</div><div class="punto-txt">Las redes sociales digitales amplían los vínculos pero no reemplazan la conexión presencial</div></div>
+        <div class="punto"><div class="punto-bullet">👨‍👩‍👧</div><div class="punto-txt">La familia de origen sigue siendo una <strong>red primaria</strong> de soporte emocional</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S9: DESARROLLO MORAL -->
+<div class="slide" id="s9">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">⚖️</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 9</div>
+      <div class="stitle a2">Desarrollo <em>moral</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">📐</div><div class="punto-txt">Kohlberg: la mayoría alcanza el nivel <strong>convencional</strong>; algunos llegan al postconvencional</div></div>
+        <div class="punto"><div class="punto-bullet">🌍</div><div class="punto-txt">Mayor conciencia de la <strong>justicia social</strong> y responsabilidad ciudadana</div></div>
+        <div class="punto"><div class="punto-bullet">❤️</div><div class="punto-txt">Gilligan: la ética del <strong>cuidado y las relaciones</strong> como dimensión moral clave</div></div>
+        <div class="punto"><div class="punto-bullet">🔄</div><div class="punto-txt">Los dilemas morales reales (trabajo, familia, sociedad) fortalecen el juicio ético</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S10: FORMACIÓN DE IDENTIDAD -->
+<div class="slide" id="s10">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">🪪</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 10</div>
+      <div class="stitle a2">Formación de <em>identidad</em> en la adultez</div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">🔍</div><div class="punto-txt">Erikson: consolidación de la identidad como <strong>base del compromiso adulto</strong></div></div>
+        <div class="punto"><div class="punto-bullet">🧭</div><div class="punto-txt">Marcia: cuatro estados de identidad — logro, moratoria, difusión y <strong>cierre</strong></div></div>
+        <div class="punto"><div class="punto-bullet">🌐</div><div class="punto-txt">La identidad adulta es <strong>multidimensional</strong>: roles, valores, cultura y género</div></div>
+        <div class="punto"><div class="punto-bullet">📅</div><div class="punto-txt">El concepto de <strong>adultez emergente</strong> (Arnett) describe la exploración prolongada de identidad</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S11: EDUCACIÓN SUPERIOR -->
+<div class="slide" id="s11">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">🎓</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 11</div>
+      <div class="stitle a2">Educación superior y <em>desarrollo profesional</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">📈</div><div class="punto-txt">La universidad potencia el <strong>pensamiento crítico, la tolerancia y la identidad</strong></div></div>
+        <div class="punto"><div class="punto-bullet">💼</div><div class="punto-txt">La elección de carrera refleja los <strong>valores, intereses y habilidades</strong> del individuo</div></div>
+        <div class="punto"><div class="punto-bullet">🌱</div><div class="punto-txt">Holland: las personas buscan ambientes laborales <strong>congruentes con su personalidad</strong></div></div>
+        <div class="punto"><div class="punto-bullet">🔄</div><div class="punto-txt">El desarrollo profesional es continuo y puede incluir <strong>cambios de carrera</strong> a lo largo de la vida</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S12: INSERCIÓN LABORAL -->
+<div class="slide" id="s12">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">💼</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 12</div>
+      <div class="stitle a2">Inserción laboral y <em>proyecto de vida</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">🚀</div><div class="punto-txt">El trabajo es fuente de <strong>identidad, propósito y estabilidad económica</strong></div></div>
+        <div class="punto"><div class="punto-bullet">⚖️</div><div class="punto-txt">Equilibrio entre vida laboral y personal: desafío central de la <strong>adultez temprana</strong></div></div>
+        <div class="punto"><div class="punto-bullet">🗺️</div><div class="punto-txt">El proyecto de vida integra metas personales, profesionales y relacionales a largo plazo</div></div>
+        <div class="punto"><div class="punto-bullet">📊</div><div class="punto-txt">El <strong>desempleo y la precariedad laboral</strong> impactan negativamente en el bienestar psicológico</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S13: INDEPENDENCIA ECONÓMICA -->
+<div class="slide" id="s13">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">💰</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 13</div>
+      <div class="stitle a2">Independencia <em>económica</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">🏦</div><div class="punto-txt">Hito clave: <strong>autonomía financiera</strong> respecto a la familia de origen</div></div>
+        <div class="punto"><div class="punto-bullet">📉</div><div class="punto-txt">Las deudas estudiantiles y el costo de vida son <strong>barreras comunes</strong> para la independencia</div></div>
+        <div class="punto"><div class="punto-bullet">🏠</div><div class="punto-txt">La <strong>vivienda propia o alquilada</strong> representa un símbolo de autonomía adulta</div></div>
+        <div class="punto"><div class="punto-bullet">🌐</div><div class="punto-txt">El contexto socioeconómico determina el momento y forma en que se logra la independencia</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S14: MATRIMONIO Y CONVIVENCIA -->
+<div class="slide" id="s14">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">💍</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 14</div>
+      <div class="stitle a2">Matrimonio y <em>convivencia</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">💒</div><div class="punto-txt">El matrimonio sigue siendo la <strong>estructura de pareja predominante</strong> aunque con nuevas formas</div></div>
+        <div class="punto"><div class="punto-bullet">🤝</div><div class="punto-txt">La convivencia prematrimonial ha aumentado como forma de <strong>conocerse antes del compromiso</strong></div></div>
+        <div class="punto"><div class="punto-bullet">📊</div><div class="punto-txt">Los matrimonios que se forman después de los 25 tienen <strong>mayor estabilidad estadística</strong></div></div>
+        <div class="punto"><div class="punto-bullet">❌</div><div class="punto-txt">El divorcio, aunque difícil, puede ser parte del <strong>desarrollo y reajuste adulto</strong></div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S15: MATERNIDAD Y PATERNIDAD -->
+<div class="slide" id="s15">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">👨‍👩‍👦</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 15</div>
+      <div class="stitle a2">Maternidad y <em>paternidad</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">👶</div><div class="punto-txt">La parentalidad transforma profundamente la <strong>identidad y las prioridades</strong> del adulto</div></div>
+        <div class="punto"><div class="punto-bullet">🔄</div><div class="punto-txt">Genera satisfacción pero también <strong>estrés, fatiga y reorganización de roles</strong></div></div>
+        <div class="punto"><div class="punto-bullet">⏰</div><div class="punto-txt">Tendencia global a <strong>postergar la maternidad</strong> por razones educativas y laborales</div></div>
+        <div class="punto"><div class="punto-bullet">👨</div><div class="punto-txt">La <strong>paternidad activa y corresponsable</strong> mejora el bienestar de toda la familia</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S16: SALUD MENTAL -->
+<div class="slide" id="s16">
+  <div class="caja">
+    <div class="two-col a1">
+    <div class="col-icon pop">🧠</div>
+    <div class="col-text">
+      <div class="stag a1">Tema 16</div>
+      <div class="stitle a2">Salud mental en la <em>adultez temprana</em></div>
+      <div class="puntos a3">
+        <div class="punto"><div class="punto-bullet">⚠️</div><div class="punto-txt">Es una etapa de <strong>alta vulnerabilidad</strong> para trastornos como ansiedad y depresión</div></div>
+        <div class="punto"><div class="punto-bullet">😰</div><div class="punto-txt">El estrés crónico por trabajo, relaciones y metas afecta el <strong>equilibrio psicológico</strong></div></div>
+        <div class="punto"><div class="punto-bullet">🌿</div><div class="punto-txt">El autocuidado, la terapia y el apoyo social son <strong>pilares del bienestar mental</strong></div></div>
+        <div class="punto"><div class="punto-bullet">💬</div><div class="punto-txt">Reducir el estigma sobre la salud mental es clave para que los adultos <strong>busquen ayuda a tiempo</strong></div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- S17: CONCLUSIÓN -->
+<div class="slide" id="s17">
+  <div class="caja" style="text-align:center">
+    <div class="stag a1">Conclusión · Grupo 1</div>
+    <div class="cierre-txt a2">La adultez temprana es<br>el <em>corazón de la vida</em></div>
+    <div class="ssub a3" style="text-align:center;margin-top:12px">
+      Una etapa de <strong>plenitud, desafíos y transformación</strong>.<br>
+      El ser humano alcanza su máximo potencial físico, cognitivo y emocional<br>
+      mientras construye su identidad, sus relaciones y su proyecto de vida.
+    </div>
+    <div class="ornam a4"><hr><i>✦</i><hr></div>
+    <div class="integrantes a4">
+      <span class="integrante-chip">👤 Teresa Carrasco</span>
+      <span class="integrante-chip">👤 Neri Haro</span>
+      <span class="integrante-chip">👤 Tania Garcia</span>
+      <span class="integrante-chip">👤 Noemí Quispe</span>
+      <span class="integrante-chip">👤 Freddy Nogueira</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /slides-wrap -->
+
+<nav class="nav">
+  <button onclick="prevSlide()">◀</button>
+  <div id="dots" style="display:flex;gap:7px;align-items:center"></div>
+  <button onclick="nextSlide()">▶</button>
+</nav>
+<div class="grupo-label">✦ Grupo 1 · Desarrollo Humano ✦</div>
+
+<script>
+/* FONDO CANVAS */
+const bgCvs=document.getElementById('bgCanvas');
+const bg=bgCvs.getContext('2d');
+const N=18;
+function setupBG(){
+  bgCvs.width=window.innerWidth*N;
+  bgCvs.height=window.innerHeight;
+  drawBG();
+}
+function drawBG(){
+  const W=bgCvs.width,H=bgCvs.height,SW=W/N;
+  // sol
+  drawSun(bg,SW*0.88,H*0.13,52);
+  // nubes
+  [[.04,.09,1.1],[.14,.07,.9],[.24,.11,1.0],[.33,.08,.85],[.43,.10,1.05],
+   [.52,.07,.9],[.61,.12,.88],[.70,.09,1.0],[.79,.08,1.1],[.88,.10,.9],[.96,.07,1.0]]
+  .forEach(([rx,ry,s])=>drawCloud(bg,W*rx,H*ry,s));
+  // montañas
+  drawMountains(bg,W,H);
+  // árboles
+  [.05,.12,.20,.27,.35,.42,.49,.56,.63,.69,.75,.81,.87,.93,.97]
+  .forEach(rx=>drawTree(bg,W*rx,H-130,.65+Math.random()*.5));
+}
+function drawSun(c,x,y,r){
+  for(let i=0;i<12;i++){c.save();c.translate(x,y);c.rotate(i*Math.PI/6);c.beginPath();c.moveTo(0,r+7);c.lineTo(0,r+20);c.strokeStyle='#FFD84D';c.lineWidth=4;c.lineCap='round';c.stroke();c.restore();}
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#FFE566');g.addColorStop(1,'#FFD000');
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=g;c.fill();
+}
+function drawCloud(c,x,y,s){
+  const r=38*s;c.fillStyle='rgba(255,255,255,.88)';
+  [[0,0,r],[-r*.55,-r*.3,r*.72],[r*.52,-r*.28,r*.62],[-r*1.0,r*.08,r*.5],[r*.98,r*.08,r*.48]]
+  .forEach(([dx,dy,rr])=>{c.beginPath();c.arc(x+dx,y+dy,rr,0,Math.PI*2);c.fill();});
+}
+function drawMountains(c,W,H){
+  [[0,W*.03,W*.14,W*.26,'#3D8A2A'],[W*.62,W*.68,W*.80,W*.96,'#2D6E1A']]
+  .forEach(([x1,cp1x,cpx,x2,col])=>{
+    c.beginPath();c.moveTo(x1,H);c.bezierCurveTo(cp1x,H*.3,cpx,H*.15,x2,H*.5);c.lineTo(x2,H);c.closePath();c.fillStyle=col;c.fill();
+  });
+  [[.26,.50,.38,.32],[.38,.72,.54,.28],[.54,.80,.68,.30],[.68,.88,.82,.26]].forEach(([x1,x2,px,py],i)=>{
+    c.beginPath();c.moveTo(W*x1,H);c.bezierCurveTo(W*(x1+.03),H*(1-py*.6),W*px,H*(1-py),W*x2,H*.5);c.lineTo(W*x2,H);c.closePath();
+    c.fillStyle=`hsl(${108+i*6},${44-i*2}%,${26+i*4}%)`;c.fill();
+  });
+}
+function drawTree(c,x,H,s){
+  c.fillStyle='#7A5230';c.beginPath();
+  if(c.roundRect)c.roundRect(x-6*s,H-52*s-130,12*s,54*s,4);else c.rect(x-6*s,H-52*s-130,12*s,54*s);
+  c.fill();
+  c.fillStyle='#4A9A38';c.beginPath();c.ellipse(x,H-82*s-130,30*s,40*s,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#62B84E';c.beginPath();c.ellipse(x,H-100*s-130,21*s,28*s,0,0,Math.PI*2);c.fill();
+}
+setupBG();
+window.addEventListener('resize',setupBG);
+
+/* SLIDES */
+const panorama=document.getElementById('panorama');
+const slides=document.querySelectorAll('.slide');
+const TOTAL=slides.length;
+let cur=0;
+
+function buildDots(){
+  const dc=document.getElementById('dots');dc.innerHTML='';
+  for(let i=0;i<TOTAL;i++){
+    const d=document.createElement('div');
+    d.className='dot'+(i===0?' active':'');
+    d.onclick=()=>goTo(i);dc.appendChild(d);
+  }
+}
+
+function goTo(n){
+  slides[cur].querySelectorAll('.a1,.a2,.a3,.a4,.a5,.pop').forEach(el=>{
+    el.style.animation='none';void el.offsetWidth;el.style.animation='';
+  });
+  slides[cur].classList.remove('active');
+  cur=(n+TOTAL)%TOTAL;
+  slides[cur].classList.add('active');
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+  panorama.style.transform=`translateX(-${cur*100}vw)`;
+  document.getElementById('counter').textContent=`${cur+1} / ${TOTAL}`;
+  // tren solo en portada
+  const tw=document.getElementById('trenWrap');
+  if(cur===0){tw.style.display='block';}
+  else{tw.style.display='none';}
+}
+
+function nextSlide(){goTo(cur+1)}
+function prevSlide(){goTo(cur-1)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')nextSlide();
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')prevSlide();
+});
+
+/* TREN */
+const tren=document.getElementById('tren');
+const trenState={phase:0,done:false};
+document.addEventListener('click',e=>{
+  if(e.target.closest('.nav'))return;
+  if(cur!==0)return;
+  if(trenState.phase===0){
+    const vw=window.innerWidth,tw=tren.offsetWidth;
+    tren.style.transition='left 3.5s cubic-bezier(.2,0,.4,1)';
+    tren.style.left=((vw/2)-(tw/2))+'px';
+    setTimeout(()=>{
+      tren.classList.add('paused');trenState.phase=2;
+    },3500);
+  } else if(trenState.phase===2){
+    tren.classList.remove('paused');
+    const tw=tren.offsetWidth;
+    tren.style.transition='left 3s cubic-bezier(.6,0,.8,1)';
+    tren.style.left=(-tw-100)+'px';
+    setTimeout(()=>{trenState.phase=4;trenState.done=true;},3000);
+  }
+});
+
+buildDots();
+</script>
+</body>
+</html>
